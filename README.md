@@ -51,21 +51,22 @@ The configuration window saves your settings in Zed's `settings.json`. To change
 | --- | --- | --- |
 | `wiro_api_key` | Yes | API key of your Wiro AI project |
 | `wiro_api_secret` | For signature-based projects | API secret of the same project |
-| `toolsets` | No | Tool groups to load: any of `models`, `workflows` and `agents`. All groups load when it is left out |
+| `toolsets` | No | Tool groups to load: any of `models`, `workflows` and `agents`. All groups load when it is left out, the Controls tools included |
 
 ## Tools
 
-With all groups loaded, the server gives the Agent Panel 50 tools:
+With all groups loaded, the server gives the Agent Panel 59 tools:
 
 | Group | Tools |
 | --- | --- |
 | Always loaded | `get_account`, `get_playbook`, `search_docs` |
 | `models` | `search_models`, `get_model_schema`, `recommend_model`, `explore`, `run_model`, `wait_for_task`, `get_task`, `list_tasks`, `get_task_price`, `cancel_task`, `kill_task`, `upload_file` |
 | `workflows` | `list_workflows`, `get_workflow`, `create_workflow`, `update_workflow`, `clone_workflow`, `delete_workflow`, `run_workflow`, `wait_for_workflow_run`, `resume_workflow_run`, `list_workflow_runs` |
-| `agents` | `list_agent_templates`, `get_agent_template`, `list_agent_skills`, `deploy_agent`, `list_my_agents`, `get_my_agent`, `control_agent`, `update_agent`, `apply_agent_skills`, `set_agent_credentials`, `connect_agent_oauth`, `disconnect_agent_oauth`, `manage_agent_custom_skill`, `manage_agent_billing`, `get_agent_activity`, `delete_agent`, `list_projects`, `bind_agent_project` |
-| `workflows` or `agents` | `send_agent_message`, `get_agent_message`, `get_agent_conversation`, `cancel_agent_message`, `delete_agent_session`, `list_studio_results`, `save_workflow_from_agent` |
+| `agents` | `list_agent_templates`, `get_agent_template`, `list_agent_skills`, `deploy_agent`, `list_my_agents`, `get_my_agent`, `control_agent`, `update_agent`, `manage_agent_billing`, `get_agent_activity`, `delete_agent`, `apply_agent_skills`, `set_agent_credentials`, `list_agent_connectors`, `connect_agent_connector`, `set_agent_connector_accounts`, `disconnect_agent_connector`, `get_agent_connector_permissions`, `set_agent_connector_permissions`, `manage_agent_custom_skill`, `list_projects`, `bind_agent_project` |
+| `workflows` or `agents` | `send_agent_message`, `get_agent_message`, `get_agent_conversation`, `cancel_agent_message`, `delete_agent_session`, `list_studio_results`, `save_workflow_from_agent`, `answer_agent_approval` |
+| Controls, when `toolsets` is left out | `get_controls`, `check_model_access`, `manage_spend_limit`, `manage_model_access` |
 
-`workflows` also loads the model tools a workflow needs: `search_models`, `get_model_schema`, `recommend_model` and `upload_file`. What each tool does is described in the [Wiro MCP server README](https://github.com/wiroai/Wiro-MCP#available-tools). The server also offers four MCP prompts: `build_workflow`, `deploy_agent`, `create_with_studio` and `talk_to_my_agent`.
+`workflows` also loads the model tools a workflow needs: `search_models`, `get_model_schema`, `recommend_model` and `upload_file`. An agent's outside services, such as ad accounts, stores and mailboxes, connect to it as connectors. The Controls tools show and change your workspace's Spend Limits and Model Access rules. What each tool does is described in the [Wiro MCP server README](https://github.com/wiroai/Wiro-MCP#available-tools). The server also offers four MCP prompts: `build_workflow`, `deploy_agent`, `create_with_studio` and `talk_to_my_agent`.
 
 ![Wiro AI model tools in the Configure MCP Tools list of Zed's Agent Panel](docs/screenshots/agent-panel-tools.png)
 
@@ -79,7 +80,7 @@ Open the Agent Panel and ask, for example:
 - *"Build a workflow that turns a product photo into a short ad video"*
 - *"Which agent templates can manage Instagram? What does each plan cost?"*
 
-Searching models and reading their parameters and prices is free. Running a model or a workflow, and messages to Studio or the Workflow Agent, are charged to the project's wallet. Messages to your own agents use the agent's credits. Tools with a known price, such as deploying an agent or buying credits, show the price first and act only after you confirm. Zed also asks you to approve each tool call unless you change its [tool permissions](https://zed.dev/docs/ai/tool-permissions).
+Searching models and reading their parameters and prices is free. Running a model or a workflow, and messages to Studio or the Workflow Agent, are charged to the project's wallet. Messages to your own agents use the AI usage their plan includes, then your Wiro balance. Tools with a known price, such as deploying an agent or moving it to a larger plan, show the price first and act only after you confirm. Deleting something and changing a spend limit or a Model Access rule show a summary first and wait for your confirmation too. Zed also asks you to approve each tool call unless you change its [tool permissions](https://zed.dev/docs/ai/tool-permissions).
 
 ## Hosted server
 
