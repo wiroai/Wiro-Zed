@@ -55,12 +55,12 @@ The configuration window saves your settings in Zed's `settings.json`. To change
 
 ## Tools
 
-With all groups loaded, the server gives the Agent Panel 59 tools:
+With all groups loaded, the server gives the Agent Panel 60 tools:
 
 | Group | Tools |
 | --- | --- |
 | Always loaded | `get_account`, `get_playbook`, `search_docs` |
-| `models` | `search_models`, `get_model_schema`, `recommend_model`, `explore`, `run_model`, `wait_for_task`, `get_task`, `list_tasks`, `get_task_price`, `cancel_task`, `kill_task`, `upload_file` |
+| `models` | `search_models`, `get_model_schema`, `recommend_model`, `explore`, `list_model_changes`, `run_model`, `wait_for_task`, `get_task`, `list_tasks`, `get_task_price`, `cancel_task`, `kill_task`, `upload_file` |
 | `workflows` | `list_workflows`, `get_workflow`, `create_workflow`, `update_workflow`, `clone_workflow`, `delete_workflow`, `run_workflow`, `wait_for_workflow_run`, `resume_workflow_run`, `list_workflow_runs` |
 | `agents` | `list_agent_templates`, `get_agent_template`, `list_agent_skills`, `deploy_agent`, `list_my_agents`, `get_my_agent`, `control_agent`, `update_agent`, `manage_agent_billing`, `get_agent_activity`, `delete_agent`, `apply_agent_skills`, `set_agent_credentials`, `list_agent_connectors`, `connect_agent_connector`, `set_agent_connector_accounts`, `disconnect_agent_connector`, `get_agent_connector_permissions`, `set_agent_connector_permissions`, `manage_agent_custom_skill`, `list_projects`, `bind_agent_project` |
 | `workflows` or `agents` | `send_agent_message`, `get_agent_message`, `get_agent_conversation`, `cancel_agent_message`, `delete_agent_session`, `list_studio_results`, `save_workflow_from_agent`, `answer_agent_approval` |
